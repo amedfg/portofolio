@@ -78,7 +78,7 @@
   }
 }
 
-/* Grid background — subtle dot grid instead of lines */
+/* Grid background: subtle dot grid instead of lines */
 .bg-grid {
   background-image: radial-gradient(
     circle,

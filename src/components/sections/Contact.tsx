@@ -182,7 +182,7 @@ export function Contact() {
                 exit={{ opacity: 0, y: 10 }}
                 className="absolute inset-x-6 bottom-6 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/90 p-3 text-sm font-medium text-amber-800 backdrop-blur-md dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
               >
-                <FiCheckCircle /> Thanks — your message is on its way!
+                <FiCheckCircle /> Thanks, your message is on its way!
               </motion.div>
             )}
             {failed && (
@@ -192,7 +192,7 @@ export function Contact() {
                 exit={{ opacity: 0, y: 10 }}
                 className="absolute inset-x-6 bottom-6 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50/90 p-3 text-sm font-medium text-red-700 backdrop-blur-md dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
               >
-                Gagal mengirim — coba lagi atau email langsung ke achmadf2301@gmail.com
+                Gagal mengirim: coba lagi atau email langsung ke achmadf2301@gmail.com
               </motion.div>
             )}
           </AnimatePresence>

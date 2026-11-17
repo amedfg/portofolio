@@ -13,7 +13,7 @@ const FOCUS_AREAS = [
   {
     icon: FiCode,
     title: "AI Integration",
-    text: "AI-driven services with LiteLLM and Ollama — chat, document processing, and resume screening.",
+    text: "AI-driven services with LiteLLM and Ollama (chat, document processing, and resume screening).",
   },
   {
     icon: FiTool,

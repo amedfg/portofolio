@@ -14,13 +14,13 @@ const img = (slug: string) => `/projects/${slug}.svg`;
 
 export const PROJECTS: Project[] = [
   {
-    title: "DuitKu — Personal Finance & Cashflow Engine",
+    title: "DuitKu: Personal Finance & Cashflow Engine",
     category: "Full-Stack & AI",
     featured: true,
     description:
-      "Self-hosted personal finance dashboard & PWA built with Next.js 15, native SQLite, and Swiss FinTech styling. Tracks daily cashflow and dynamic 25th–24th salary cycles.",
+      "Self-hosted personal finance dashboard & PWA built with Next.js 15, native SQLite, and Swiss FinTech styling. Tracks daily cashflow and dynamic 25th-24th salary cycles.",
     highlights: [
-      "Dynamic cycle engine automatically calculates active 25th–24th salary periods and daily safe-to-spend limits",
+      "Dynamic cycle engine automatically calculates active 25th-24th salary periods and daily safe-to-spend limits",
       "Interactive cubic Bézier spline area charts and 2D calendar matrix heatmap with zero chart library overhead",
       "Zero-dependency native node:sqlite backend with single-user signed cookie session authentication",
     ],
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     github: "",
   },
   {
-    title: "ManhwaKu — Modern Webtoon & Manga Reader PWA",
+    title: "ManhwaKu: Modern Webtoon & Manga Reader PWA",
     category: "Full-Stack & AI",
     featured: true,
     description:
@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
     github: "",
   },
   {
-    title: "MakanKu — Jakarta Selatan Culinary Curator",
+    title: "MakanKu: Jakarta Selatan Culinary Curator",
     category: "Full-Stack & AI",
     featured: true,
     description:
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     github: "",
   },
   {
-    title: "ChatKu — Self-Hosted AI Assistant & Document Hub",
+    title: "ChatKu: Self-Hosted AI Assistant & Document Hub",
     category: "Full-Stack & AI",
     featured: true,
     description:
@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
     github: "",
   },
   {
-    title: "Dema MiniPC Hub — Infrastructure & Edge Telemetry",
+    title: "Dema MiniPC Hub: Infrastructure & Edge Telemetry",
     category: "Backend & Architecture",
     featured: true,
     description:
@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
     description:
       "Laravel API structured as 4-layer DDD (Domain, Application, Infrastructure, Interface) with SSO and WebSocket events.",
     highlights: [
-      "Strict 4-layer DDD separation — domain logic has zero framework imports",
+      "Strict 4-layer DDD separation: domain logic has zero framework imports",
       "Single sign-on across company tools via Zitadel OIDC",
       "WebSocket broadcasting for live status updates",
     ],

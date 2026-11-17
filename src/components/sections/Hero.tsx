@@ -181,19 +181,20 @@ export function Hero() {
         >
           {/* Terminal Box */}
           <div className="relative rounded-2xl border border-stone-700/80 bg-stone-950/95 shadow-2xl overflow-hidden text-stone-200">
-            {/* Window Top Bar */}
-            <div className="flex items-center justify-between border-b border-stone-800 bg-stone-900/90 px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <div className="h-2.5 w-2.5 rounded-full bg-rose-500/80 shrink-0" />
-                <div className="h-2.5 w-2.5 rounded-full bg-amber-500/80 shrink-0" />
-                <div className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 shrink-0" />
-                <span className="ml-1.5 font-mono text-[11px] sm:text-xs text-stone-400 font-medium truncate">
-                  amed@server:~ (api)
+            {/* Window Top Bar: Clean Engineering Telemetry Header */}
+            <div className="flex items-center justify-between border-b border-stone-800 bg-stone-900/95 px-3.5 py-2.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span className="font-mono text-[11px] sm:text-xs text-stone-300 font-medium tracking-tight truncate">
+                  api.achmad.dev &bull; telemetry
                 </span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <span className="inline-flex items-center gap-1 rounded bg-stone-800 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] text-amber-400">
-                  <FiTerminal size={10} /> LIVE DEMO
+                <span className="inline-flex items-center gap-1 rounded bg-stone-800/80 border border-stone-700/60 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] text-amber-400">
+                  <FiTerminal size={10} /> HTTP/2 &bull; 200 OK
                 </span>
               </div>
             </div>

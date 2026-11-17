@@ -11,7 +11,7 @@ export function Experience() {
       id="experience"
       eyebrow="Experience"
       title="Where I've worked."
-      subtitle="Two stints so far — one internship, one full-time backend role."
+      subtitle="Professional experience across backend engineering, distributed systems, and API development."
     >
       <div className="relative">
         <div

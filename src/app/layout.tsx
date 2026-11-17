@@ -12,11 +12,11 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://portofolio.dema.web.id"),
   title: {
-    default: "Achmad Fauzi Guritno — Backend Engineer",
+    default: "Achmad Fauzi Guritno | Backend Engineer",
     template: "%s · Achmad Fauzi Guritno",
   },
   description:
-    "Portfolio of Achmad Fauzi Guritno — Backend Engineer building scalable REST APIs and AI-driven services with Laravel, Flask, and Domain-Driven Design.",
+    "Portfolio of Achmad Fauzi Guritno: Backend Engineer building scalable REST APIs and AI-driven services with Laravel, Flask, and Domain-Driven Design.",
   keywords: [
     "Backend Engineer",
     "Laravel",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Achmad Fauzi Guritno" }],
   openGraph: {
-    title: "Achmad Fauzi Guritno — Backend Engineer",
+    title: "Achmad Fauzi Guritno | Backend Engineer",
     description:
       "Scalable REST APIs and AI-driven services with Laravel, Flask, and Domain-Driven Design.",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Achmad Fauzi Guritno — Backend Engineer",
+    title: "Achmad Fauzi Guritno | Backend Engineer",
     description:
       "Scalable REST APIs and AI-driven services with Laravel, Flask, and Domain-Driven Design.",
   },
