@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     ],
     image: img("chatku"),
     tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "PostgreSQL", "9Router", "Docker"],
-    demo: "https://chat.dema.web.id",
+    demo: "",
     github: "",
   },
   {
