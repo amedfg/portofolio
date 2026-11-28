@@ -97,6 +97,71 @@
   );
 }
 
+/* A project stays in view while its engineering context scrolls naturally. */
+.project-story {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid rgb(var(--border));
+}
+
+.project-story__visual {
+  min-width: 0;
+  align-self: start;
+}
+
+.project-story__narrative {
+  min-width: 0;
+}
+
+.project-story__beat {
+  padding-block: 1.5rem 2rem;
+}
+
+.project-story__beat + .project-story__beat {
+  border-top: 1px solid rgb(var(--border));
+}
+
+@media (min-width: 1024px) and (min-height: 760px) {
+  .project-story {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 5rem;
+    padding-block: 3rem 4rem;
+  }
+
+  .project-story__visual {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .project-story__beat {
+    min-height: 20rem;
+    padding-block: 2rem 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-story__beat {
+    min-height: 0;
+  }
+
+  .project-story__visual {
+    position: static;
+  }
+
+  #projects .project-grid > div,
+  #projects .container-px > div:first-child {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #projects .project-grid > div > div,
+  #projects img {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
