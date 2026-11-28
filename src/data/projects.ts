@@ -90,7 +90,7 @@ export const PROJECTS: Project[] = [
     ],
     image: img("hub-demaminipc"),
     tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "Linux sysfs", "Docker", "systemd", "Cloudflare"],
-    demo: "https://monitoring.dema.web.id",
+    demo: "",
     github: "",
   },
   {
