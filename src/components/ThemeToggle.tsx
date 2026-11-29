@@ -34,7 +34,7 @@ export function ThemeToggle() {
         {isDark ? (
           <motion.span
             key="sun"
-            initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+            initial={false}
             animate={{ rotate: 0, opacity: 1, scale: 1 }}
             exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
             transition={{ duration: 0.3 }}
@@ -45,7 +45,7 @@ export function ThemeToggle() {
         ) : (
           <motion.span
             key="moon"
-            initial={{ rotate: 90, opacity: 0, scale: 0.6 }}
+            initial={false}
             animate={{ rotate: 0, opacity: 1, scale: 1 }}
             exit={{ rotate: -90, opacity: 0, scale: 0.6 }}
             transition={{ duration: 0.3 }}

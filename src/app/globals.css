@@ -25,6 +25,8 @@
     scroll-behavior: smooth;
   }
 
+  main { overflow-wrap: anywhere; }
+
   body {
     background-color: rgb(var(--bg));
     color: rgb(var(--fg));
@@ -34,6 +36,13 @@
       background-color 0.4s ease,
       color 0.4s ease;
   }
+
+  :focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: 4px;
+  }
+
+  .dark :focus-visible { outline-color: #fbbf24; }
 
   ::selection {
     background: rgb(var(--accent) / 0.2);
@@ -50,7 +59,7 @@
   }
 
   .card-soft {
-    @apply rounded-2xl border border-stone-200/80 bg-white/80 shadow-soft backdrop-blur-md dark:border-stone-700/40 dark:bg-stone-900/40;
+    @apply min-w-0 rounded-2xl border border-stone-200/80 bg-white/80 shadow-soft backdrop-blur-md dark:border-stone-700/40 dark:bg-stone-900/40;
   }
 
   .gradient-text {
@@ -135,12 +144,20 @@
   }
 
   .project-story__beat {
-    min-height: 20rem;
-    padding-block: 2rem 3.5rem;
+    padding-block: 1.5rem 2rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .animate-ping, .animate-spin { animation: none; }
+
+  a, button, .card-soft, .card-soft img, .card-soft span, .card-soft > div {
+    transform: none !important;
+    transition-property: color, background-color, border-color, opacity;
+  }
+
   .project-story__beat {
     min-height: 0;
   }

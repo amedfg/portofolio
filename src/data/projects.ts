@@ -14,22 +14,6 @@ const img = (slug: string) => `/projects/${slug}.svg`;
 
 export const PROJECTS: Project[] = [
   {
-    title: "DuitKu: Personal Finance & Cashflow Engine",
-    category: "Full-Stack & AI",
-    featured: true,
-    description:
-      "Self-hosted personal finance dashboard & PWA built with Next.js 15, native SQLite, and Swiss FinTech styling. Tracks daily cashflow and dynamic 25th-24th salary cycles.",
-    highlights: [
-      "Dynamic cycle engine automatically calculates active 25th-24th salary periods and daily safe-to-spend limits",
-      "Interactive cubic Bézier spline area charts and 2D calendar matrix heatmap with zero chart library overhead",
-      "Zero-dependency native node:sqlite backend with single-user signed cookie session authentication",
-    ],
-    image: img("duitku"),
-    tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "SQLite", "PWA", "systemd"],
-    demo: "",
-    github: "",
-  },
-  {
     title: "ManhwaKu: Modern Webtoon & Manga Reader PWA",
     category: "Full-Stack & AI",
     featured: true,
@@ -74,22 +58,6 @@ export const PROJECTS: Project[] = [
     ],
     image: img("chatku"),
     tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "PostgreSQL", "9Router", "Docker"],
-    demo: "",
-    github: "",
-  },
-  {
-    title: "Dema MiniPC Hub: Infrastructure & Edge Telemetry",
-    category: "Backend & Architecture",
-    featured: true,
-    description:
-      "Unified self-hosted observability dashboard tracking real-time hardware telemetry, service mesh health, and automated system reliability on an Intel Mini PC.",
-    highlights: [
-      "Direct kernel sysfs sampling of Intel RAPL package-0 energy counters for sub-watt real-time power consumption tracking",
-      "Real-time service health tracking across systemd user daemons, Docker containers, and Cloudflare Zero Trust routes",
-      "Automated reliability monitor with health telemetry for nightly SQLite backups, system watchdog timers, and Telegram alerts",
-    ],
-    image: img("hub-demaminipc"),
-    tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "Linux sysfs", "Docker", "systemd", "Cloudflare"],
     demo: "",
     github: "",
   },

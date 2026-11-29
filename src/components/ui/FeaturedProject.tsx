@@ -7,13 +7,14 @@ export interface ProjectStory {
   slug: string;
   name: string;
   imageAlt: string;
-  decisions: number[];
-  outcome: number;
+  problem: string;
+  decisions: string[];
+  outcome: string;
 }
 
 /** Native scroll keeps the real interface beside its engineering context. */
 export function FeaturedProject({ story }: { story: ProjectStory }) {
-  const { project, slug, name, imageAlt, decisions, outcome } = story;
+  const { project, slug, name, imageAlt, problem, decisions, outcome } = story;
 
   return (
     <article className="project-story" aria-labelledby={`${slug}-title`}>
@@ -37,7 +38,7 @@ export function FeaturedProject({ story }: { story: ProjectStory }) {
           </figcaption>
         </figure>
         <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-          {project.tech.join(" · ")}
+          {project.tech.slice(0, 4).join(" · ")}
         </p>
         {project.demo && (
           <a
@@ -55,17 +56,17 @@ export function FeaturedProject({ story }: { story: ProjectStory }) {
       <div className="project-story__narrative">
         <div className="project-story__beat">
           <h4 className="text-lg font-semibold text-stone-900 dark:text-stone-100">The problem</h4>
-          <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-300">{project.description}</p>
+          <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-300">{problem}</p>
         </div>
         <div className="project-story__beat">
           <h4 className="text-lg font-semibold text-stone-900 dark:text-stone-100">Technical decisions</h4>
           <ul className="mt-4 space-y-5 text-base leading-relaxed text-stone-600 dark:text-stone-300">
-            {decisions.map((index) => <li key={index}>{project.highlights[index]}</li>)}
+            {decisions.map((decision) => <li key={decision}>{decision}</li>)}
           </ul>
         </div>
         <div className="project-story__beat">
           <h4 className="text-lg font-semibold text-stone-900 dark:text-stone-100">The outcome</h4>
-          <p className="mt-4 text-xl font-medium leading-relaxed text-stone-900 dark:text-stone-100">{project.highlights[outcome]}</p>
+          <p className="mt-4 text-xl font-medium leading-relaxed text-stone-900 dark:text-stone-100">{outcome}</p>
         </div>
       </div>
     </article>

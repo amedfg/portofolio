@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useTransform } from "framer-motion";
 import { MouseEvent } from "react";
 import { FiExternalLink, FiGithub, FiCheckCircle } from "react-icons/fi";
 import type { Project } from "@/data/projects";
@@ -12,12 +12,14 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  const reduceMotion = useReducedMotion();
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
   const rX = useTransform(rotateX, (v) => `${v}deg`);
   const rY = useTransform(rotateY, (v) => `${v}deg`);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduceMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -36,7 +38,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
@@ -67,7 +69,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
 
           {/* Action Links Overlay */}
-          <div className="absolute inset-0 bg-stone-950/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end justify-end p-3 gap-2">
+          <div className="absolute inset-0 bg-stone-950/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 flex items-end justify-end p-3 gap-2">
             {project.demo && (
               <a
                 href={project.demo}
@@ -95,7 +97,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="flex flex-col flex-1 p-4 sm:p-6 justify-between">
           <div>
             <div className="flex items-start justify-between gap-2">
-              <h3 className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-amber-400 transition-colors">
+              <h3 className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors">
                 {project.title}
               </h3>
             </div>
@@ -119,7 +121,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
           {/* Tech Badges */}
           <div className="mt-5 flex flex-wrap gap-1.5 pt-2">
-            {project.tech.map((t) => (
+            {project.tech.slice(0, 4).map((t) => (
               <span
                 key={t}
                 className="rounded-md border border-stone-200/80 bg-stone-100/70 px-2 py-0.5 text-[11px] font-mono font-medium text-stone-700 dark:border-stone-700/40 dark:bg-stone-800/20 dark:text-stone-300"

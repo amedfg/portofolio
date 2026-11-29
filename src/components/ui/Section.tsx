@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn";
 
 interface SectionProps {
   id: string;
-  eyebrow?: string;
   title?: string;
   subtitle?: string;
   className?: string;
@@ -15,7 +14,6 @@ interface SectionProps {
 
 export function Section({
   id,
-  eyebrow,
   title,
   subtitle,
   className,
@@ -24,23 +22,19 @@ export function Section({
   return (
     <section
       id={id}
+      tabIndex={-1}
       className={cn("relative scroll-mt-24 py-24 sm:py-28", className)}
     >
       <div className="container-px">
-        {(eyebrow || title || subtitle) && (
+        {(title || subtitle) && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="mb-12 max-w-2xl"
           >
-            {eyebrow && (
-              <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
-                {eyebrow}
-              </span>
-            )}
-            {title && <h2 className="section-heading mt-4">{title}</h2>}
+            {title && <h2 className="section-heading">{title}</h2>}
             {subtitle && <p className="section-sub">{subtitle}</p>}
           </motion.div>
         )}

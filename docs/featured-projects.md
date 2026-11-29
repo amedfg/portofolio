@@ -17,11 +17,13 @@ The official Scroll Craft skill was consulted from its upstream repository. Its 
 
 ## Content and behavior
 
-Story descriptions and highlight text are read directly from `src/data/projects.ts`; the project data file is unchanged. ManhwaKu and MakanKu are promoted out of the grid, avoiding duplicates. Existing facts and remaining cards are preserved, including the existing finance record and its empty link fields.
+ManhwaKu and MakanKu are promoted out of the grid, avoiding duplicates. The scoped review refinement now gives each an explicit problem, technical decisions, and a capability outcome based on the existing records. Private showcase records and associated assets are excluded entirely, not hidden with CSS.
 
-All four filters remain functional and now expose `aria-pressed`, wrap on narrow screens and have visible keyboard focus. Expected remaining-grid counts are 9 / 5 / 2 / 2 for All Systems / Full-Stack & AI / Backend & Architecture / Enterprise & System. The two stories appear only for All Systems and Full-Stack & AI.
+All four filters remain functional and now expose `aria-pressed`, wrap on narrow screens and have visible keyboard focus. Expected remaining-grid counts are 7 / 4 / 1 / 2 for All Systems / Full-Stack & AI / Backend & Architecture / Enterprise & System. The two stories appear only for All Systems and Full-Stack & AI.
 
-## Verification
+## Historical verification (before the review fixes)
+
+For current candidate evidence and commands, see [review-fixes.md](review-fixes.md). The results below describe the earlier storytelling release, not the current undeployed candidate.
 
 Completed against the isolated candidate and again against the final public deployment:
 
@@ -30,7 +32,7 @@ Completed against the isolated candidate and again against the final public depl
 - Production Docker build: passed, including Next.js TypeScript and static generation. Existing non-blocking Browserslist database-age warning remains.
 - Impeccable detector on the three changed UI files: `[]`.
 - Playwright: passed at 1440×1000, 390×844, 820×1180, 1440×700, desktop reduced motion and desktop dark mode.
-- Checks include image readiness, semantic story sections, correct sticky/static mode, a measured desktop sticky position, keyboard-driven category changes and exact result counts, preserved no-link finance card, no document horizontal overflow, and no console/page errors.
+- Checks include image readiness, semantic story sections, correct sticky/static mode, a measured desktop sticky position, keyboard-driven category changes and exact result counts, no document horizontal overflow, and no console/page errors.
 - Live browser fetches: two screenshot assets and eight Next.js script assets matched local-production SHA-256 hashes.
 - Screenshot/contact-sheet inspection covered desktop scroll states, mobile, reduced motion, dark mode and extracted frames from all four browser-recorded comparison videos.
 

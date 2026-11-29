@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { FiCode, FiServer, FiTool } from "react-icons/fi";
 import { Section } from "@/components/ui/Section";
 
@@ -23,16 +23,16 @@ const FOCUS_AREAS = [
 ];
 
 export function About() {
+  const reduceMotion = useReducedMotion();
   return (
     <Section
       id="about"
-      eyebrow="About me"
       title="A backend engineer who ships."
       subtitle="I work across the whole backend: API design, database schema, queues, and deployment. Here's what that looks like in practice."
     >
-      <div className="grid items-start gap-12 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={false}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
@@ -61,16 +61,16 @@ export function About() {
           </p>
         </motion.div>
 
-        <div className="grid gap-4 lg:col-span-5">
+        <div className="grid grid-cols-1 gap-4 lg:col-span-5">
           {FOCUS_AREAS.map((item, i) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -4 }}
-              className="card-soft group flex items-start gap-4 p-5"
+              whileHover={reduceMotion ? undefined : { y: -4 }}
+              className="card-soft group flex flex-col sm:flex-row items-start gap-4 p-5"
             >
               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-500 text-white transition-transform group-hover:scale-110">
                 <item.icon size={18} />

@@ -33,7 +33,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(1500)
         section = page.locator('#projects')
         assert section.locator('.project-story').count() == 2
-        assert section.locator('.project-grid h3').count() == 9
+        assert section.locator('.project-grid h3').count() == 7
         assert section.get_by_role('link', name='Open ManhwaKu').get_attribute('href') == 'https://manhwa.dema.web.id'
         assert section.get_by_role('link', name='Open MakanKu').get_attribute('href') == 'https://makan.dema.web.id'
         for article in section.locator('.project-story').all():
@@ -54,10 +54,16 @@ with sync_playwright() as p:
         if expected == 'sticky':
             page.evaluate('(y) => scrollTo({top:y, behavior:"instant"})', top + 180)
             page.wait_for_timeout(100)
-            assert abs(visual.bounding_box()['y'] - 112) < 2, visual.bounding_box()
+            # Short stories should not gain blank runway just to prolong sticky.
+            # Native sticky is bounded by the article's content box.
+            bounds = first.bounding_box()
+            image_bounds = visual.bounding_box()
+            padding = first.evaluate('(e)=>parseFloat(getComputedStyle(e).paddingBottom)')
+            expected_y = min(112, bounds['y'] + bounds['height'] - padding - image_bounds['height'])
+            assert abs(image_bounds['y'] - expected_y) < 2, (image_bounds, expected_y)
         filters = section.get_by_role('group', name='Filter projects by category')
-        for label, cards, stories in [('Full-Stack & AI',5,2), ('Backend & Architecture',2,0),
-                                      ('Enterprise & System',2,0), ('All Systems',9,2)]:
+        for label, cards, stories in [('Full-Stack & AI',4,2), ('Backend & Architecture',1,0),
+                                      ('Enterprise & System',2,0), ('All Systems',7,2)]:
             button = filters.get_by_role('button', name=label, exact=True)
             button.focus()
             button.press('Space')
@@ -66,10 +72,6 @@ with sync_playwright() as p:
             assert section.locator('.project-grid h3').count() == cards, label
             assert section.locator('.project-story').count() == stories, label
             assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
-        # Existing finance record remains unchanged and has no public actions.
-        finance = section.locator('.project-grid h3').filter(has_text='DuitKu')
-        assert finance.count() == 1
-        assert finance.locator('xpath=ancestor::div[contains(@class,"card-soft")]').locator('a').count() == 0
         assert not errors, errors
         results.append({'viewport':name, 'status':'passed', 'sticky':expected,
                         'filters':'keyboard tested, all counts correct', 'overflow':False, 'errors':errors})

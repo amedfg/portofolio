@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src/ --max-warnings 0"
+    "lint": "eslint src/ --max-warnings 0",
+    "test": "node --test scripts/*.test.cjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

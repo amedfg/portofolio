@@ -9,7 +9,7 @@ Live: [https://portofolio.dema.web.id](https://portofolio.dema.web.id)
 ## Features
 
 - **Engineering Aesthetic**: Stone/Amber earthy color palette (no generic gradient slop).
-- **Interactive Terminal**: Real-time mock capabilities inspector directly on the hero section.
+- **Interactive Terminal**: Labeled sample capabilities inspector; not live telemetry.
 - **Responsive Design**: Tested across mobile (iPhone SE, iPhone 14), tablet (iPad Air), laptop, and 1080p desktop.
 - **Dark & Light Mode**: Smooth theme transitions powered by `next-themes`.
 - **Project Showcase**: Category filtering (`Full-Stack & AI`, `Backend & Architecture`, `Enterprise & System`) with realistic UI/terminal mockups.
@@ -93,6 +93,10 @@ src/
 ```
 
 ---
+
+## Verification and release
+
+See [the scoped review fixes](docs/review-fixes.md) for regression commands, isolated preview verification, and the existing Docker release/rollback procedure. No contact notification is sent by the regression suite.
 
 ## License
 

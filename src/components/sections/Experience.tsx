@@ -9,7 +9,6 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      eyebrow="Experience"
       title="Where I've worked."
       subtitle="Professional experience across backend engineering, distributed systems, and API development."
     >
@@ -23,7 +22,7 @@ export function Experience() {
           {EXPERIENCE.map((item, i) => (
             <motion.li
               key={item.role + item.company}
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, delay: i * 0.05 }}

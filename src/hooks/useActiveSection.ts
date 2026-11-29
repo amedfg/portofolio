@@ -9,13 +9,13 @@ export function useActiveSection(sectionIds: string[], offset = 120) {
     if (typeof window === "undefined") return;
 
     const handler = () => {
-      const scrollY = window.scrollY + offset;
       let current = sectionIds[0] ?? "";
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (el.offsetTop <= scrollY) {
+        const anchorOffset = Math.max(offset, parseFloat(getComputedStyle(el).scrollMarginTop) + 1 || 0);
+        if (el.offsetTop <= window.scrollY + anchorOffset) {
           current = id;
         }
       }
